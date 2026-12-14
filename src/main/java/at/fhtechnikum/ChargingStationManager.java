@@ -7,18 +7,23 @@ public class ChargingStationManager {
     public List<ChargingStation> chargingStations = new ArrayList<>();
 
     public ChargingStation createChargingStation(final String stationId, final String stationName) {
-        // TODO Auto-generated return
-        return null;
+        final ChargingStation station = new ChargingStation(stationId, stationName);
+        if (getChargingStation(stationId) != null) {
+            throw new IllegalArgumentException("Station already exists: " + stationId);
+        }
+        chargingStations.add(station);
+        return station;
     }
 
     public ChargingStation getChargingStation(final String stationId) {
-        // TODO Auto-generated return
-        return null;
+        return chargingStations.stream()
+                .filter(station -> station.getStationId().equals(stationId))
+                .findFirst()
+                .orElse(null);
     }
 
     public List<ChargingStation> getAllChargingStations() {
-        // TODO Auto-generated return
-        return null;
+        return List.copyOf(chargingStations);
     }
 
     public void updateChargingStation(final String stationId, final String stationName) {
