@@ -35,8 +35,11 @@ public class ChargingStationManager {
     }
 
     public ChargingPoint createChargingPoint(final String stationId, final String chargingPointId, final ChargingMode chargingMode) {
-        // TODO Auto-generated return
-        return null;
+        final ChargingStation station = getChargingStation(stationId);
+        if (station == null) {
+            throw new IllegalArgumentException("Station not found: " + stationId);
+        }
+        return new ChargingPoint(chargingPointId, chargingMode, station);
     }
 
     public void updateOperatingStatus(final String stationId, final String chargingPointId, final OperatingStatus operatingStatus) {

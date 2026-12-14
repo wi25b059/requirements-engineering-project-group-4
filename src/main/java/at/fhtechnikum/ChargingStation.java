@@ -3,6 +3,8 @@ package at.fhtechnikum;
 import java.util.ArrayList;
 import java.util.List;
 
+import static at.fhtechnikum.Utils.requireNonBlank;
+
 public class ChargingStation {
     private final String stationId;
 
@@ -10,18 +12,11 @@ public class ChargingStation {
 
     public StationPricing stationPricing;
 
-    public List<ChargingPoint> chargingPoints = new ArrayList<>();
+    private final List<ChargingPoint> chargingPoints = new ArrayList<>();
 
     public ChargingStation(final String stationId, final String stationName) {
         this.stationId = requireNonBlank(stationId, "stationId");
         this.stationName = requireNonBlank(stationName, "stationName");
-    }
-
-    private static String requireNonBlank(final String value, final String field) {
-        if (value == null || value.isBlank()) {
-            throw new IllegalArgumentException(field + " is required");
-        }
-        return value;
     }
 
     public String getStationId() {
@@ -37,7 +32,16 @@ public class ChargingStation {
     }
 
     public void addChargingPoint(final ChargingPoint chargingPoint) {
-        // TODO
+        if (chargingPoint == null) {
+            throw new IllegalArgumentException("chargingPoint is required");
+        }
+        if (chargingPoint.getChargingStation() != this) {
+            throw new IllegalArgumentException("Charging point belongs to another station");
+        }
+        if (getChargingPoint(chargingPoint.getChargingPointId()) != null) {
+            throw new IllegalArgumentException("Charging point already exists: " + chargingPoint.getChargingPointId());
+        }
+        chargingPoints.add(chargingPoint);
     }
 
     public void removeChargingPoint(final String chargingPointId) {
@@ -45,8 +49,10 @@ public class ChargingStation {
     }
 
     public ChargingPoint getChargingPoint(final String chargingPointId) {
-        // TODO Auto-generated return
-        return null;
+        return chargingPoints.stream()
+                .filter(point -> point.getChargingPointId().equals(chargingPointId))
+                .findFirst()
+                .orElse(null);
     }
 
     public List<ChargingPoint> getChargingPoints() {

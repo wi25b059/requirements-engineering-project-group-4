@@ -13,11 +13,16 @@ public class Main {
 
         System.out.printf("Created charging station: %s%n", testStation);
 
-        System.out.println("All charging stations:");
+        stationManager.createChargingPoint(testStation.getStationId(), "TEST-CS01-CP1", ChargingMode.AC);
+        stationManager.createChargingPoint(testStation.getStationId(), "TEST-CS01-CP2", ChargingMode.DC);
+        System.out.println("\nTest charging points:");
+        testStation.getChargingPoints().forEach(System.out::println);
+
+        System.out.println("\nAll charging stations:");
         stationManager.getAllChargingStations().forEach(System.out::println);
 
         final ChargingStation retrievedStation = stationManager.getChargingStation("TEST-CS01");
-        System.out.printf("Charging station retrieved by id TEST-CS01: %s%n", retrievedStation);
+        System.out.printf("\nCharging station retrieved by id TEST-CS01: %s%n", retrievedStation);
     }
 
 }
