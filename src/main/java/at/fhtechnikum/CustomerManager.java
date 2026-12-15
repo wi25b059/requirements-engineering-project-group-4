@@ -5,21 +5,26 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class CustomerManager {
-    public List<Customer> customers = new ArrayList<>();
+    private final List<Customer> customers = new ArrayList<>();
 
     public Customer createCustomer(final String customerId, final String name, final String email) {
-        // TODO Auto-generated return
-        return null;
+        final Customer customer = new Customer(customerId, name, email);
+        if (getCustomer(customerId) != null) {
+            throw new IllegalArgumentException("Customer already exists: " + customerId);
+        }
+        customers.add(customer);
+        return customer;
     }
 
     public Customer getCustomer(final String customerId) {
-        // TODO Auto-generated return
-        return null;
+        return customers.stream()
+                .filter(customer -> customer.getCustomerId().equals(customerId))
+                .findFirst()
+                .orElse(null);
     }
 
     public List<Customer> getAllCustomers() {
-        // TODO Auto-generated return
-        return null;
+        return List.copyOf(customers);
     }
 
     public void updateCustomer(final String customerId, final String name, final String email) {
@@ -31,13 +36,11 @@ public class CustomerManager {
     }
 
     public TopUp topUp(final String customerId, final double amount) {
-        // TODO Auto-generated return
-        return null;
+        return requireCustomer(customerId).getCustomerAccount().topUp(amount);
     }
 
     public double getBalance(final String customerId) {
-        // TODO Auto-generated return
-        return 0;
+        return requireCustomer(customerId).getCustomerAccount().getBalance();
     }
 
     public List<Transaction> getTransactionHistory(final String customerId) {
@@ -48,6 +51,14 @@ public class CustomerManager {
     public List<Transaction> getTransactionHistory(final String customerId, final LocalDate from, final LocalDate to) {
         // TODO Auto-generated return
         return null;
+    }
+
+    private Customer requireCustomer(final String customerId) {
+        final Customer customer = getCustomer(customerId);
+        if (customer == null) {
+            throw new IllegalArgumentException("Customer not found: " + customerId);
+        }
+        return customer;
     }
 
 }

@@ -7,11 +7,10 @@ import java.util.List;
 public class CustomerAccount {
     private double balance;
 
-    public List<Transaction> transactions = new ArrayList<>();
+    private final List<Transaction> transactions = new ArrayList<>();
 
     public double getBalance() {
-        // TODO Auto-generated return
-        return 0;
+        return balance;
     }
 
     public boolean hasBalance() {
@@ -20,8 +19,14 @@ public class CustomerAccount {
     }
 
     public TopUp topUp(final double amount) {
-        // TODO Auto-generated return
-        return null;
+        if (amount <= 0) {
+            throw new IllegalArgumentException("amount must be greater than 0");
+        }
+        final TopUp topUp = new TopUp("T" + (transactions.size() + 1), amount);
+        addTransaction(topUp);
+        // round to cents, because double is not exact (0.1 + 0.2 = 0.30000000000000004)
+        balance = Math.round((balance + amount) * 100) / 100.0;
+        return topUp;
     }
 
     public void debit(final double amount) {
@@ -29,7 +34,7 @@ public class CustomerAccount {
     }
 
     public void addTransaction(final Transaction transaction) {
-        // TODO
+        transactions.add(transaction);
     }
 
     public List<Transaction> getTransactionHistory() {
