@@ -9,19 +9,28 @@ public abstract class Transaction {
 
     private double amount;
 
+    // TODO remove when ChargingSession gets its own constructor (C-US4.1)
+    protected Transaction() {
+    }
+
+    protected Transaction(final String transactionId, final double amount) {
+        this.transactionId = transactionId;
+        this.timestamp = LocalDateTime.now();
+        this.amount = amount;
+    }
+
+    public String getTransactionId() {
+        return transactionId;
+    }
+
     public double getAmount() {
-        // TODO Auto-generated return
-        return 0;
+        return amount;
     }
 
     public LocalDateTime getTimestamp() {
-        // TODO Auto-generated return
-        return null;
+        return timestamp;
     }
 
-    public String getDescription() {
-        // TODO Auto-generated return
-        return null;
-    }
+    public abstract String getDescription();
 
 }

@@ -8,6 +8,16 @@ public class Main {
     public static final CustomerManager customerManager = new CustomerManager();
 
     public static void main(final String[] args) {
+        customerManager.createCustomer("TEST-C001", "Anna Gruber", "anna.gruber@example.at");
+        customerManager.createCustomer("TEST-C002", "Lukas Hofer", "lukas.hofer@example.at");
+        System.out.println("All customers:");
+        customerManager.getAllCustomers().forEach(System.out::println);
+
+        final TopUp topUp = customerManager.topUp("TEST-C001", 50.00);
+        System.out.printf("%nTop-up of TEST-C001: %s%n", topUp);
+        System.out.printf("Customer retrieved by id TEST-C001: %s%n", customerManager.getCustomer("TEST-C001"));
+        System.out.printf("Balance of TEST-C001: %.2f EUR%n%n", customerManager.getBalance("TEST-C001"));
+
         final ChargingStation testStation = stationManager.createChargingStation(
                 "TEST-CS01", "Test Charging Station");
 
