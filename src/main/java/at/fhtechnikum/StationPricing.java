@@ -12,6 +12,9 @@ public class StationPricing {
     private final double parkingPriceDC;
 
     public StationPricing(double energyPriceAC, double energyPriceDC, double parkingPriceAC, double parkingPriceDC) {
+        if (energyPriceAC < 0 || energyPriceDC < 0 || parkingPriceAC < 0 || parkingPriceDC < 0) {
+            throw new IllegalArgumentException("prices must not be negative");
+        }
         this.energyPriceAC = energyPriceAC;
         this.energyPriceDC = energyPriceDC;
         this.parkingPriceAC = parkingPriceAC;
