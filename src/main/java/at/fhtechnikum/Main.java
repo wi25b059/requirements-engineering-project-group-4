@@ -23,6 +23,12 @@ public class Main {
 
         final ChargingStation retrievedStation = stationManager.getChargingStation("TEST-CS01");
         System.out.printf("\nCharging station retrieved by id TEST-CS01: %s%n", retrievedStation);
+
+        stationManager.setStationPricing("TEST-CS01", new StationPricing(0.45, 0.65, 0.05, 0.10));
+        System.out.printf("%nStation pricing of TEST-CS01: %s%n", stationManager.getStationPricing("TEST-CS01"));
+
+        System.out.println();
+        System.out.println(stationManager.getNetworkStatus());
     }
 
 }

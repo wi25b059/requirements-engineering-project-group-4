@@ -10,7 +10,7 @@ public class ChargingStation {
 
     private String stationName;
 
-    public StationPricing stationPricing;
+    private StationPricing stationPricing;
 
     private final List<ChargingPoint> chargingPoints = new ArrayList<>();
 
@@ -60,12 +60,14 @@ public class ChargingStation {
     }
 
     public void setStationPricing(final StationPricing stationPricing) {
-        // TODO
+        if (stationPricing == null) {
+            throw new IllegalArgumentException("stationPricing is required");
+        }
+        this.stationPricing = stationPricing;
     }
 
     public StationPricing getStationPricing() {
-        // TODO Auto-generated return
-        return null;
+        return stationPricing;
     }
 
     @Override
